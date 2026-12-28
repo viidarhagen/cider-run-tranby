@@ -1,0 +1,19 @@
+name: Godkjenn automatisk
+
+# Godkjenner pull requesten hver gang den åpnes eller får nye endringer.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Godkjenn pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr review "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --approve --body "Godkjent automatisk ved ny endring (${{ github.event.pull_request.head.sha }})."
