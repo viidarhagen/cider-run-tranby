@@ -471,7 +471,7 @@ const P={x:0,y:0,a:0,v:0,r:11,w:0};
 const HELP=[
   {id:'stjerne',name:'N..stjerne',img:'img/nstjerne.svg',n:9,cool:25,d:650,ang:-2.3,col:'#e03a2f',lines:['{n}: Her, ta ni råtne epler. Jeg fant dem i gymbagen fra i fjor.','{n}: Ni epler! Ikke si det til Mona.','{n}: Kast dem på naboen med kåpa. Hun fortjener det.']},
   {id:'hjerte',name:'HjerteE..',img:'img/hjertee.svg',n:9,cool:30,d:1300,ang:.7,col:'#7fd1b9',lines:['{n}: Ni råtne epler, sortert etter lukt. Værsågod!','{n}: Ta disse. Juicegjengen har godt av litt eplemos.','{n}: Jeg hadde ni epler til overs. Helt tilfeldig. Helt råtne.']},
-  {id:'sofie',name:'D..Sofie',img:'img/dsofie.svg',n:20,cool:35,d:1900,ang:2.7,col:'#ffd23f',dog:1,lines:['{n} gravde opp 20 råtne epler! Voff!','{n}: *logrer* (20 epler, ingen spørsmål)','{n} har gjemt epler i sofaen i et år. Nå er de dine. Alle 20.']}
+  {id:'sofie',name:'D..Sofie',img:'img/dsofie.svg',n:20,cool:35,hm:[1402,1066],laps:1,col:'#ffd23f',dog:1,lines:['{n} gravde opp 20 råtne epler! Voff!','{n}: *logrer* (20 epler, ingen spørsmål)','{n} har gjemt epler i sofaen i et år. Nå er de dine. Alle 20.','{n} tok en æresrunde på Tranby stadion og fant 20 råtne epler i målnettet!']}
 ];
 // private.js (finnes bare i den private versjonen) kan overstyre navn, bilder og plassering
 {const pv=window.CIDER_PRIVATE||{};for(const h of HELP){Object.assign(h,pv[h.id]||{});h.lines=h.lines.map(l=>l.split('{n}').join(h.name))}}
@@ -756,7 +756,13 @@ function update(dt){
   // hjelpere
   for(const h of HELP){
     h.cd=Math.max(0,h.cd-dt);h.ph+=dt;
-    if(h.dog){h.wt-=dt;if(h.wt<=0){h.wt=1.5+R()*2;h.wa=R()*6.28}const nx=h.x+Math.cos(h.wa)*50*dt,ny=h.y+Math.sin(h.wa)*50*dt;
+    if(h.laps){
+      // løper runder rundt på stadion, med en og annen sprint og snuoperasjon
+      h.wt-=dt;if(h.wt<=0){h.wt=3+R()*4;h.dir=R()<.25?-(h.dir||1):(h.dir||1);h.sp=R()<.3?1.7:1}
+      h.la=(h.la||0)+dt*.75*(h.dir||1)*(h.sp||1);
+      const tx=h.hx+Math.cos(h.la)*115,ty=h.hy+Math.sin(h.la)*185,dx=tx-h.x,dy=ty-h.y,dd=hyp(dx,dy);
+      if(dd>1){const v=Math.min(dd,170*(h.sp||1)*dt),nx=h.x+dx/dd*v,ny=h.y+dy/dd*v;h.wa=Math.atan2(dy,dx);if(!hitC(nx,ny,8)){h.x=nx;h.y=ny}else{h.x+=(h.hx-h.x)*.05;h.y+=(h.hy-h.y)*.05}}
+    }else if(h.dog){h.wt-=dt;if(h.wt<=0){h.wt=1.5+R()*2;h.wa=R()*6.28}const nx=h.x+Math.cos(h.wa)*50*dt,ny=h.y+Math.sin(h.wa)*50*dt;
       if(hyp(nx-h.hx,ny-h.hy)<70&&!hitC(nx,ny,8)){h.x=nx;h.y=ny}else h.wa+=Math.PI*.7}
     if(h.cd<=0&&hyp(h.x-P.x,h.y-P.y)<60){
       h.cd=h.cool;S.ammo=Math.min(40,S.ammo+h.n);
