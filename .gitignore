@@ -1,0 +1,14 @@
+# Originalbilder (spillet bruker de små utsnittene i img/)
+/Nea.jpg
+/Elise.JPG
+/Dina.jpg
+# Rå OpenStreetMap-nedlastinger (kan lages på nytt, se osm/build.ps1)
+osm/raw.json
+osm/addr.json
+# Midlertidige testfiler
+_*.html
+# Privat versjon (ekte bilder, navn og adresse) – skal aldri på GitHub
+private.js
+img/nea.jpg
+img/elise.jpg
+img/dina.jpg
