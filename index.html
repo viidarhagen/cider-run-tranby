@@ -141,9 +141,10 @@ h2{font:36px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--yel)}
 
 <div class="ov show" id="menu"><div class="card">
   <h1>Cider Run<em>Tranby</em></h1>
-  <p class="lead">Kveldsskift for Mosteri-Mona. Én elsparkesykkel, tre kasser eplecider og en bygd full av folk med meninger. Lever før cideren blir flat. Forsvar deg med råtne epler.</p>
+  <p class="lead">Kveldsskift for Mosteri-Mona på Tranby, verdens fineste sted. Én elsparkesykkel, tre kasser eplecider og en bygd full av folk med meninger. Lever før cideren blir flat. Forsvar deg med råtne epler mot Juicegjengen fra Drammen og misunnelige askerværinger.</p>
   <div id="me" class="glass"><span class="avb" id="meAv">🙂</span><span id="meName">Ny sjåfør</span><button class="sec" id="bProf">Endre</button></div><br>
   <button class="go" id="bStart" disabled>Laster kart…</button>
+  <p class="lead" id="fact" aria-live="polite"></p>
   <div class="glass board"><b>Toppliste</b><ol id="topMenu"></ol></div>
   <div class="how">
     <div class="glass"><b>Hent og lever</b>Hent kasser ved Mariannes ciderbod på Tranby torg og følg pila til kunden. Fort levert og lite ristet gir mest tips.</div>
@@ -508,16 +509,22 @@ const CUST=[
 ['Svein med hekken','Har klippet hekken som et eple. Vil feire.'],
 ['Ukjent nummer','Si ingenting. Sett kassa ved postkassa. Gå.'],
 ['Rektor Randi','Foreldremøte i kveld. Hun trenger styrke.'],
-['Elgen','Ja, elgen. Han betaler kontant. Ikke spør hvordan.']
+['Elgen','Ja, elgen. Han betaler kontant. Ikke spør hvordan.'],
+['Askerværing på avveie','Kjørte Teslaen til Tranby for å «se hvordan vanlige folk bor». Ble forelsket. Vil ha cider.'],
+['Drammenser i eksil','Flyttet til Tranby i fjor. Har ikke sagt ordet «elva» siden. Feirer med cider.'],
+['Eiendomsmegler-Mats','Prøver å selge Tranby til Asker. Tranby sier nei. Trøstecider, takk.'],
+['Pendler-Pål','Skulle fra Drammen til Asker. Det er tre år siden. Han bor på Tranby nå.'],
+['Turistbussen fra Asker','Førti pensjonister vil smake «ekte bygdecider». De betaler i aksjer.'],
+['Tranby Vel','Kveldens møte: «Hvorfor er Tranby så fantastisk?» Møtet varer til langt på natt.']
 ];
-const GOOD=['★★★★★ «Kom fort. Luktet eple. Mistenkelig blid.»','★★★★★ «Bedre enn kommunens søppeltømming.»','★★★★☆ «Litt ristet. Det er jeg også.»','★★★★★ «Bobler! Jeg gråt litt.»','★★★★★ «Raskere enn E18 i rushen. Ikke vanskelig, men likevel.»','★★★★★ «Bestiller igjen i morgen. Og i overmorgen.»','★★★★★ «Sjåføren hadde hjelm. Imponerende.»'];
+const GOOD=['★★★★★ «Kom fort. Luktet eple. Mistenkelig blid.»','★★★★★ «Bedre enn kommunens søppeltømming.»','★★★★☆ «Litt ristet. Det er jeg også.»','★★★★★ «Bobler! Jeg gråt litt.»','★★★★★ «Raskere enn E18 i rushen. Ikke vanskelig, men likevel.»','★★★★★ «Bestiller igjen i morgen. Og i overmorgen.»','★★★★★ «Sjåføren hadde hjelm. Imponerende.»','★★★★★ «Bedre enn noe jeg har fått i Asker. Og jeg har fått MYE i Asker.»','★★★★★ «Jeg flytter fra Drammen. I kveld.»','★★★★★ «Tranby-cider: bobler, sjel og ingen bompenger.»'];
 const FLAT=['★★☆☆☆ «Cideren var flat som Lierslétta.»','★★☆☆☆ «Smakte ristet. Som en mandag.»'];
-const LATE=['★☆☆☆☆ «Kom aldri. Jeg drakk VANN. Vann!»','★☆☆☆☆ «Ventet så lenge at eplene i hagen ble modne.»','★☆☆☆☆ «Skal skrive om dette i Facebook-gruppa.»'];
-const MONA=['Mona: Tre kasser. Kjør pent. Cideren er ung og sart.','Mona: Hvis noen spør, er dette et kulturprosjekt.','Mona: Ikke rist kassene. Bobler er penger.','Mona: Juicegjengen fra Drammen er ute i kveld. Ta med epler.','Mona: Har du sett Gunnar? Han spiste lunsjen min. Igjen.','Mona: Kundene betaler mer for ferske bobler. Det er vitenskap.'];
-const RADIO=['Gangstiene i Tranby er nå åpne for sparkesykler. Fotgjengere bes hoppe elegant til side.','Kommunestyret har vedtatt: Det er nå lovlig å kjøre sparkesykkel på gresset. Gressklipperne er rasende.','Gresset i Tranby jubler etter ny forskrift: «Endelig blir vi brukt til noe.»','Eplehøsten er rekordstor. Bonden nekter å kommentere.','Trafikkmelding: Kø på E18. Som vanlig. Som alltid. For evig.','Debatt: Er Tranby egentlig en by? Panelet er uenig og har gått hjem.','Facebook-gruppa i opprør etter at noen parkerte en sparkesykkel fire centimeter feil.','Forskere: Råtne epler er «overraskende aerodynamiske».','Været: Skyer. Kanskje sol. Vi vet ingenting.','Drammen vurderer å kjøpe Lier. Lier vurderer å ikke svare.','Elg observert på Tranby. Elgen nekter for alt.','Mostforbundet minner om at cider ikke skal ristes. Gjelder også kjørere.','Gåsa Gunnar er kåret til årets mest fryktede innbygger for tredje år på rad.','Kommunen innfører hjelmplikt for gjess. Gunnar har klaget.','Lokal mann har stått i kø på nærbutikken i tre timer. Feil kø.','Lytterspørsmål: Hvorfor lukter hele bygda eple? Svar: Ja.','Trafikk: Rolig i Ringeriksveien. Mistenkelig rolig.'];
-const L_APP={nabo:['Hjelm?! HJELM?!','Du kjører på MITT fortau!','Har du spurt kommunen?','Jeg tar bilde av deg!'],kontr:['Kan jeg se sparkesykkel-lappen?','Dette krever skjema 27B!','Parkeringen din var en estetisk forbrytelse.'],gjeng:['Gi oss cideren, bondeknøl!','Drammen styrer!','Den cideren er vår nå!'],veps:['BZZ CIDER BZZ','bzz… lukter eple…'],gas:['HONK.','HONK HONK.','*stirrer i sjela di*']};
-const L_HIT={nabo:['Jeg skal poste dette i gruppa!','Fy! Dette er ikke Drammen!','Ny jakke! NY JAKKE!'],kontr:['Dette blir et skjema!','Jeg har ikke lunsjpause for dette!','Klage sendes i tre eksemplarer!'],gjeng:['Vi kommer tilbake! …kanskje i mai.','Det her er så Lier altså!','Mamma! MAMMA!'],veps:['Bzz… ok, skjønner.','bzz, kjipt.']};
-const L_PED=['Au! Jeg har nettopp vasket bilen!','Jeg skal ringe ordføreren!','Er ikke du sønnen til Bjørg?','Ungdommen nå til dags!','Rett i rullatoren!'];
+const LATE=['★☆☆☆☆ «Kom aldri. Jeg drakk VANN. Vann!»','★☆☆☆☆ «Ventet så lenge at eplene i hagen ble modne.»','★☆☆☆☆ «Skal skrive om dette i Facebook-gruppa.»','★☆☆☆☆ «Så treg at jeg trodde jeg bodde i Drammen.»','★☆☆☆☆ «Kom så sent at jeg rakk å kjøpe hytte i Asker og selge den igjen.»'];
+const MONA=['Mona: Tre kasser. Kjør pent. Cideren er ung og sart.','Mona: Hvis noen spør, er dette et kulturprosjekt.','Mona: Ikke rist kassene. Bobler er penger.','Mona: Juicegjengen fra Drammen er ute i kveld. Ta med epler.','Mona: Har du sett Gunnar? Han spiste lunsjen min. Igjen.','Mona: Kundene betaler mer for ferske bobler. Det er vitenskap.','Mona: Tranby er verdens navle. Drammen er… knærne. Asker er en albue med Tesla.','Mona: Askerfolk betaler dobbelt. De tror det betyr bedre cider. La dem tro det.','Mona: Hvis du ser en drammenser, vink. De er ikke vant til vennlighet.','Mona: Har du sett solnedgangen over Tranby i kveld? Nei? Kjør fortere, så rekker du den og cideren.','Mona: Tranby har alt: epler, gjess, gangstier og meg. Hva mer kan man ønske seg?'];
+const RADIO=['Gangstiene i Tranby er nå åpne for sparkesykler. Fotgjengere bes hoppe elegant til side.','Kommunestyret har vedtatt: Det er nå lovlig å kjøre sparkesykkel på gresset. Gressklipperne er rasende.','Gresset i Tranby jubler etter ny forskrift: «Endelig blir vi brukt til noe.»','Eplehøsten er rekordstor. Bonden nekter å kommentere.','Trafikkmelding: Kø på E18. Som vanlig. Som alltid. For evig.','Debatt: Er Tranby egentlig en by? Panelet er uenig og har gått hjem.','Facebook-gruppa i opprør etter at noen parkerte en sparkesykkel fire centimeter feil.','Forskere: Råtne epler er «overraskende aerodynamiske».','Været: Skyer. Kanskje sol. Vi vet ingenting.','Drammen vurderer å kjøpe Lier. Lier vurderer å ikke svare.','Elg observert på Tranby. Elgen nekter for alt.','Mostforbundet minner om at cider ikke skal ristes. Gjelder også kjørere.','Gåsa Gunnar er kåret til årets mest fryktede innbygger for tredje år på rad.','Kommunen innfører hjelmplikt for gjess. Gunnar har klaget.','Lokal mann har stått i kø på nærbutikken i tre timer. Feil kø.','Lytterspørsmål: Hvorfor lukter hele bygda eple? Svar: Ja.','Trafikk: Rolig i Ringeriksveien. Mistenkelig rolig.','Asker har innført bompenger for å se på Asker. Prisen avhenger av hvor misunnelig du ser ut.','Drammen melder: Elva er fortsatt fin. Den er fortsatt det eneste de snakker om.','Trafikk: Kø fra Asker mot Lier. Askerbilistene har hørt at Tranby har gratis parkering og vil se det med egne øyne.','Undersøkelse: Ni av ti tranbyinger er fornøyde. Den tiende bor egentlig i Asker og er på besøk.','Drammen har bygd en ny bro. Den går til Tranby. Det var der alle ville uansett.','Asker kommune ber innbyggerne slutte å kjøpe hytter på Tranby. «Vi har ikke nok folk igjen til å klage.»','Forskere bekrefter: Lufta på Tranby er 14 prosent friskere enn i Drammen og 30 prosent mindre selvgod enn i Asker.','Askerværing spurte om veien til «sentrum». Han ble sendt til Tranby torg og har ikke dratt hjem siden.','Drammen vurderer å endre navn til Sør-Tranby for å få flere turister.','Været: Sol over Tranby. Grått over Drammen. Asker har bestilt sol, men den er forsinket i tollen.','Ordfører i Asker: «Tranby er sjarmerende.» Tranby: «Vi vet.»','Pendlertips: Kjører du fra Drammen til Asker, kan du ta en kort pause på Tranby. Det har 40 000 gjort. Ingen har dratt videre.','Eiendomsmegler: Utsikt mot Tranby øker boligprisen i Asker med to millioner.','Kulturnytt: Drammen åpner nytt museum. Det handler om hvordan det er å nesten bo på Tranby.','Juicegjengen fra Drammen søker nye medlemmer. Krav: Må tåle råtne epler og den sannheten at Tranby er finere.'];
+const L_APP={nabo:['Hjelm?! HJELM?!','Du kjører på MITT fortau!','Har du spurt kommunen?','Jeg tar bilde av deg!'],kontr:['Kan jeg se sparkesykkel-lappen?','Dette krever skjema 27B!','Parkeringen din var en estetisk forbrytelse.'],gjeng:['Gi oss cideren, bondeknøl!','Drammen styrer!','Den cideren er vår nå!','Vi har ELV, vi! ELV!','Vi tar cideren med til Bragernes!','Asker betalte oss for å stjele den!'],veps:['BZZ CIDER BZZ','bzz… lukter eple…'],gas:['HONK.','HONK HONK.','*stirrer i sjela di*']};
+const L_HIT={nabo:['Jeg skal poste dette i gruppa!','Fy! Dette er ikke Drammen!','Ny jakke! NY JAKKE!','Jakka var kjøpt i Asker! Den kostet mer enn sykkelen din!'],kontr:['Dette blir et skjema!','Jeg har ikke lunsjpause for dette!','Klage sendes i tre eksemplarer!'],gjeng:['Vi kommer tilbake! …kanskje i mai.','Det her er så Lier altså!','Mamma! MAMMA!','Vi drar hjem til elva og gråter!','Ok, ok, Tranby ER finere!'],veps:['Bzz… ok, skjønner.','bzz, kjipt.']};
+const L_PED=['Au! Jeg har nettopp vasket bilen!','Jeg skal ringe ordføreren!','Er ikke du sønnen til Bjørg?','Ungdommen nå til dags!','Rett i rullatoren!','Jeg er fra Asker, jeg har advokat!','Du kjører som en drammenser!','Tranby er for fint for sånt!','Jeg kom hit for å slippe Drammen!'];
 
 /* ---------- tilstand ---------- */
 const SHIFT=360;
@@ -760,7 +767,20 @@ function endGame(){
 }
 function helpText(){$('hlpT').textContent=HNAMES;$('hlpD').textContent='Kjør innom dem for ekstra råtne epler. '+HN[0]+' og '+HN[1]+' gir 9 hver, og '+HN[2]+' gir hele 20. De fyller på igjen etter en stund.'}
 helpText();
-/* ---------- profil og toppliste (lagres bare lokalt i nettleseren) ---------- */
+// «Visste du at …» om fantastiske Tranby, på menyen
+const FACTS=['Visste du at Tranby har flere epletrær enn innbyggere? Og innbyggerne er enda søtere.',
+'Visste du at solnedgangen på Tranby er så vakker at Drammen har søkt om å låne den?',
+'Visste du at Asker har prøvd å kopiere Tranby tre ganger? De glemte gjessene.',
+'Visste du at Tranby er det eneste stedet der selv gangstiene er stolte av seg selv?',
+'Visste du at Tranby torg er verdens beste torg? Det er ikke målt, men alle er enige.',
+'Visste du at forskere har funnet ut at folk på Tranby smiler 23 prosent mer enn i Drammen?',
+'Visste du at lufta på Tranby er så frisk at eplene modner av ren glede?',
+'Visste du at drammensere kommer til Tranby for å se hvordan gress ser ut uten asfalt over?',
+'Visste du at en Tesla fra Asker en gang kjørte gjennom Tranby, stoppet og aldri dro hjem igjen?',
+'Visste du at Tranby er så fint at til og med Gåsa Gunnar har frivillig blitt boende?'];
+let factI=Math.floor(Math.random()*FACTS.length);
+function nextFact(){const el=$('fact');if(!el)return;el.textContent=FACTS[factI++%FACTS.length]}
+nextFact();setInterval(()=>{if(state=='menu'||state=='end')nextFact()},7000);/* ---------- profil og toppliste (lagres bare lokalt i nettleseren) ---------- */
 const AVS=['🦊','🐸','🐻','🐼','🦄','🐱','🐶','🐵','🐧','🤖','👽','🍏'],JKS=['#e03a2f','#2b7de9','#2a9d5c','#8e44ad','#f39c12','#24262b'],HMS=['#ffd23f','#f4f4f4','#e03a2f','#1b1b1b','#3ad1c4'];
 const JKN=['rød','blå','grønn','lilla','oransje','svart'],HMN=['gul','hvit','rød','svart','turkis'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
