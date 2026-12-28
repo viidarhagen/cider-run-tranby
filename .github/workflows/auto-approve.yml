@@ -1,6 +1,7 @@
 name: Godkjenn automatisk
 
-# Godkjenner pull requesten hver gang den åpnes eller får nye endringer.
+# Godkjenner pull requester automatisk, men bare når de er laget av eieren av repoet
+# og kommer fra en gren i dette repoet. Alle andre pull requester må eieren godkjenne selv.
 on:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
@@ -10,10 +11,14 @@ permissions:
 
 jobs:
   approve:
-    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    if: >-
+      github.event.pull_request.user.login == github.repository_owner &&
+      github.actor == github.repository_owner &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - name: Godkjenn pull request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh pr review "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --approve --body "Godkjent automatisk ved ny endring (${{ github.event.pull_request.head.sha }})."
+        run: gh pr review "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" --approve --body "Godkjent automatisk fordi endringen er laget av eieren (${{ github.event.pull_request.head.sha }})."
