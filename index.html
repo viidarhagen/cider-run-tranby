@@ -370,6 +370,20 @@ function moveC(e,dx,dy){
   e.y+=dy;if(hitC(e.x,e.y,e.r)){e.y-=dy;h=true}
   return h;
 }
+// spilleren glir rundt hjørner i stedet for å stoppe: 0 = fritt, 1 = gled, 2 = traff rett på
+function moveP(dx,dy){
+  const L=hyp(dx,dy);if(L<1e-6)return 0;
+  if(!hitC(P.x+dx,P.y+dy,P.r)){P.x+=dx;P.y+=dy;return 0}
+  const px=-dy/L,py=dx/L,step=Math.max(1.2,L*.9);
+  for(let n=1;n<=16;n++)for(const k of [1,-1]){const o=n*1.4*k;
+    if(hitC(P.x+dx+px*o,P.y+dy+py*o,P.r))continue;
+    const m=Math.min(Math.abs(o),step)*k,sx=P.x+px*m,sy=P.y+py*m;
+    if(!hitC(sx+dx*.8,sy+dy*.8,P.r)){P.x=sx+dx*.8;P.y=sy+dy*.8;return 1}
+    if(!hitC(sx,sy,P.r)){P.x=sx;P.y=sy;return 1}
+  }
+  const ox=P.x,oy=P.y;moveC(P,dx,dy);
+  return hyp(P.x-ox,P.y-oy)>L*.35?1:2;
+}
 const spdAt=(x,y)=>{const c=tileAt(x,y);return c<SPD.length?SPD[c]:.8};
 function streetNear(x,y){
   let best=1e9,n='';x/=SC;y/=SC;
@@ -512,8 +526,8 @@ const S={};
 const P={x:0,y:0,a:0,v:0,r:11,w:0};
 // hjelpere som gir råtne epler. Den siste gir mest.
 const HELP=[
-  {id:'stjerne',name:'N..stjerne',img:'img/nstjerne.svg',n:9,cool:25,d:650,ang:-2.3,col:'#e03a2f',lines:['{n}: Her, ta ni råtne epler. Jeg fant dem i gymbagen fra i fjor.','{n}: Ni epler! Ikke si det til Mona.','{n}: Kast dem på naboen med kåpa. Hun fortjener det.']},
-  {id:'hjerte',name:'HjerteE..',img:'img/hjertee.svg',n:9,cool:30,d:1300,ang:.7,col:'#7fd1b9',lines:['{n}: Ni råtne epler, sortert etter lukt. Værsågod!','{n}: Ta disse. Juicegjengen har godt av litt eplemos.','{n}: Jeg hadde ni epler til overs. Helt tilfeldig. Helt råtne.']},
+  {id:'stjerne',name:'N..stjerne',img:'img/nstjerne.svg',n:9,cool:25,hm:[1391,672],col:'#e03a2f',lines:['{n}: Her, ta ni råtne epler. Jeg fant dem i gymbagen fra i fjor.','{n}: Ni epler! Ikke si det til Mona.','{n}: Kast dem på naboen med kåpa. Hun fortjener det.','{n}: Ungene i barnehagen sorterte dem. De råtneste ligger øverst.']},
+  {id:'hjerte',name:'HjerteE..',img:'img/hjertee.svg',n:9,cool:30,hm:[1434,718],col:'#7fd1b9',lines:['{n}: Ni råtne epler, sortert etter lukt. Værsågod!','{n}: Ta disse. Juicegjengen har godt av litt eplemos.','{n}: Jeg hadde ni epler til overs. Helt tilfeldig. Helt råtne.','{n}: Beboerne på Liertun har samlet epler til deg hele uka!']},
   {id:'sofie',name:'D..Sofie',img:'img/dsofie.svg',n:20,cool:35,hm:[1402,1066],laps:1,col:'#ffd23f',dog:1,lines:['{n} gravde opp 20 råtne epler! Voff!','{n}: *logrer* (20 epler, ingen spørsmål)','{n} har gjemt epler i sofaen i et år. Nå er de dine. Alle 20.','{n} tok en æresrunde på Tranby stadion og fant 20 råtne epler i målnettet!']}
 ];
 // private.js (finnes bare i den private versjonen) kan overstyre navn, bilder og plassering
@@ -810,7 +824,8 @@ function update(dt){
   if(empty&&Math.abs(P.v)>20)once('empty','Batteriet er tomt. Du sparker deg fram som i 1997. Finn en lader!','bad');
   if(S.bat>20)S.seen.empty=0;
   const ox=P.x,oy=P.y;
-  if(moveC(P,Math.cos(P.a)*P.v*dt,Math.sin(P.a)*P.v*dt)){
+  const mv=moveP(Math.cos(P.a)*P.v*dt,Math.sin(P.a)*P.v*dt);if(mv==1)P.v*=Math.pow(.35,dt);
+  if(mv==2){
     if(Math.abs(P.v)>150){shake=8;sfx(90,.12,'square',.06);burst(P.x+Math.cos(P.a)*14,P.y+Math.sin(P.a)*14,10,['#ffffff','#ffd23f'],180,3,.5);if(S.crates>0){S.fizz=Math.max(0,S.fizz-3);float(P.x,P.y-24,'Ristet!','#fff')}}
     P.v*=-.25;
   }
@@ -960,6 +975,7 @@ function drawPerson(x,y,a,o){
 function drawScooter(x,y,a,o){
   // o: jacket, helmet, crates, lean, glow, av (emoji på hjelmen), brake
   // Tegnes i 3D: f = fremover, s = sideveis (høyre), h = høyde over bakken
+  const sc=o.sc||1;ctx.save();ctx.translate(x,y);ctx.scale(sc,sc);ctx.translate(-x,-y);
   const ca=Math.cos(a),sa=Math.sin(a),ln=clamp(o.lean||0,-3,3)*.06;
   const W3=(f,s,h)=>{const q=s+ln*h;return pj(x+ca*f-sa*q,y+sa*f+ca*q,h)};
   const line=(p,q,w,col,cap='round')=>{ctx.lineCap=cap;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()};
@@ -1010,6 +1026,7 @@ function drawScooter(x,y,a,o){
   ctx.save();ctx.translate(hd[0],hd[1]);ctx.rotate(Math.atan2(vs[1]-hd[1],vs[0]-hd[0]));ctx.fillStyle='rgba(20,20,30,.8)';ctx.beginPath();ctx.arc(0,0,5.6,-.85,.85);ctx.lineTo(1.4,0);ctx.closePath();ctx.fill();ctx.restore();
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(hd[0]-1.6,hd[1]-2.2,2.2,1.1,-.5,0,6.3);ctx.fill();
   if(o.av){ctx.font='7px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.av,hd[0]-.6,hd[1]+.4);ctx.textBaseline='alphabetic'}
+  ctx.restore();
 }
 function drawGoose(x,y,a,ph){
   blob(x+4,y+5,20,12);
@@ -1223,7 +1240,7 @@ function render(dt){
       ctx.globalAlpha=e.state=='flee'&&e.type!='gas'?Math.min(1,e.t/1.2):1;
       if(e.type=='nabo')drawPerson(e.x,e.y,a,{body:'#e78fb3',hair:'#c9c9c9',ph:e.ph*.5,extra:()=>{ctx.fillStyle='#c76a92';ctx.fillRect(-1,-9,2,18);ctx.fillStyle='#ff9ecf';for(let c2=0;c2<3;c2++){ctx.beginPath();ctx.arc(-3+c2*2.5,-4+c2*3.5,1.6,0,6.3);ctx.fill()}ctx.fillStyle='#111';ctx.fillRect(8,6,6,4);ctx.fillStyle='#8fd8ff';ctx.fillRect(9,6.6,4,2.8)}});
       else if(e.type=='kontr')drawPerson(e.x,e.y,a,{body:'#5f6670',hair:'#2b2f36',ph:e.ph*.5,extra:()=>{ctx.fillStyle='#d8f23a';ctx.beginPath();ctx.ellipse(0,0,6.5,9,0,0,6.3);ctx.fill();ctx.fillStyle='#e8e8e8';ctx.fillRect(-6,-1,12,1.6);ctx.fillRect(-6,3,12,1.6);ctx.fillStyle='#fff';ctx.fillRect(6,-12,7,9);ctx.fillStyle='#999';ctx.fillRect(7,-10,5,1);ctx.fillRect(7,-8,5,1);ctx.fillRect(7,-6,4,1)}});
-      else if(e.type=='gjeng')drawScooter(e.x,e.y,a,{jacket:'#7b3fe4',helmet:'#1b1b1b',crates:0,glow:'rgba(160,80,255,.45)'});
+      else if(e.type=='gjeng')drawScooter(e.x,e.y,a,{sc:1.2,jacket:'#7b3fe4',helmet:'#1b1b1b',crates:0,glow:'rgba(160,80,255,.45)'});
       else if(e.type=='veps')drawWasps(e);
       else if(e.type=='gas'){drawGoose(e.x,e.y,a,e.ph);ctx.font='800 11px Rubik';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(27,18,16,.8)';ctx.strokeText('GUNNAR',e.x,e.y+28);ctx.fillStyle='#fff';ctx.fillText('GUNNAR',e.x,e.y+28)}
       if(e.state=='flee'&&e.type!='gas'&&e.type!='veps'){ctx.fillStyle='#6b4520';ctx.beginPath();ctx.arc(e.x+2,e.y-3,4.5,0,6.3);ctx.fill();ctx.fillStyle='rgba(168,201,74,.8)';ctx.beginPath();ctx.arc(e.x+4,e.y-4,1.6,0,6.3);ctx.fill()}
@@ -1233,10 +1250,10 @@ function render(dt){
     else if(k==7)drawApple(o,now);
     else if(k==9)drawLamp(o);
     else if(k==6)drawHelper(o,now);
-    else if(k==5){const br=P.v<(P.lv||0)-.5&&P.v>5;P.lv=P.v;drawScooter(P.x,P.y,P.a,{...LOOK,crates:S.crates,lean:-P.w*1.2,brake:br,glow:S.gold>0?'rgba(255,210,63,.5)':null})}
+    else if(k==5){const br=P.v<(P.lv||0)-.5&&P.v>5;P.lv=P.v;drawScooter(P.x,P.y,P.a,{...LOOK,sc:1.35,crates:S.crates,lean:-P.w*1.2,brake:br,glow:S.gold>0?'rgba(255,210,63,.5)':null})}
   }
   // spøkelsesbilde av sykkelen når den er bak et hus
-  if(state!='menu'){ctx.globalAlpha=.3;drawScooter(P.x,P.y,P.a,{...LOOK,crates:S.crates,lean:-P.w*1.2});ctx.globalAlpha=1}
+  if(state!='menu'){ctx.globalAlpha=.3;drawScooter(P.x,P.y,P.a,{...LOOK,sc:1.35,crates:S.crates,lean:-P.w*1.2});ctx.globalAlpha=1}
   // epler i lufta
   for(const pr of PROJ){const zz=Math.sin(Math.PI*pr.t/pr.life)*24;
     blob(pr.x,pr.y,6,3.5,.35);
