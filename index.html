@@ -115,7 +115,7 @@ h2{font:36px/1.05 'Lilita One',sans-serif;margin:0 0 8px;color:var(--yel)}
   <p class="lead">Kveldsskift for Mosteri-Mona. Én elsparkesykkel, tre kasser eplecider og en bygd full av folk med meninger. Lever før cideren blir flat. Forsvar deg med råtne epler.</p>
   <button class="go" id="bStart" disabled>Laster kart…</button>
   <div class="how">
-    <div class="glass"><b>Hent og lever</b>Hent kasser ved Monas ciderbod på Tranby torg og følg pila til kunden. Fort levert og lite ristet gir mest tips.</div>
+    <div class="glass"><b>Hent og lever</b>Hent kasser ved Mariannes ciderbod på Tranby torg og følg pila til kunden. Fort levert og lite ristet gir mest tips.</div>
     <div class="glass"><b>Råtne epler</b>Kast dem på naboer, kontrollører, vepser og Juicegjengen. Plukk nye under epletrærne i hagene.</div>
     <div class="glass"><b id="hlpT">Hjelperne</b><span id="hlpD">Kjør innom dem for ekstra råtne epler. De fyller på igjen etter en stund.</span></div>
     <div class="glass"><b>Gåsa Gunnar</b>Han spiser eplene dine. Bare bjella skremmer ham.</div>
@@ -935,7 +935,7 @@ function drawStand(x,y,hr){
   ctx.font='800 11px Rubik,sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#1b1210';ctx.strokeText('CIDER',x,y-40);ctx.fillStyle='#fff';ctx.fillText('CIDER',x,y-40);
   for(let r=0;r<2;r++)for(let i=0;i<3-r;i++){const cx=x+44+i*13+r*6,cy=y+2-r*9;ctx.fillStyle='#8f5f2a';ctx.fillRect(cx,cy,12,10);ctx.fillStyle='#d9a35a';ctx.fillRect(cx+1,cy+1,10,3);ctx.fillStyle='#6fbf3f';ctx.beginPath();ctx.arc(cx+6,cy+7,2,0,6.3);ctx.fill()}
   if(hr>19){for(let i=0;i<9;i++){const lx2=x-40+i*10,ly2=y-31+Math.sin(i*.9)*2;ctx.fillStyle=['#ffd23f','#ff6b5a','#7fd0ff'][i%3];ctx.beginPath();ctx.arc(lx2,ly2,2,0,6.3);ctx.fill()}}
-  ctx.font='800 15px Rubik,sans-serif';ctx.lineWidth=5;ctx.strokeStyle='rgba(27,18,16,.8)';ctx.strokeText('Monas ciderbod',x,y-66);ctx.fillStyle='#ffd23f';ctx.fillText('Monas ciderbod',x,y-66);
+  ctx.font='800 15px Rubik,sans-serif';ctx.lineWidth=5;ctx.strokeStyle='rgba(27,18,16,.8)';ctx.strokeText('Mariannes ciderbod',x,y-66);ctx.fillStyle='#ffd23f';ctx.fillText('Mariannes ciderbod',x,y-66);
 }
 function drawCharger(c,t){
   blob(c.x+4,c.y+4,14,6);
